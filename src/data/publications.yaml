@@ -60,6 +60,38 @@ papers:
     arxiv: https://arxiv.org/abs/2608.24475
     pdf: https://arxiv.org/pdf/2608.24475
   - title: >-
+      Assessing the waveform systematics from parameter estimation to
+      population inference with eccentricity
+    authors:
+      - Muhammad Zeeshan
+      - Richard O'Shaughnessy
+      - Natalie Malagon
+      - Katelyn J. Wagner
+    date: 2026-07-16
+    venue: arXiv:2607.15453
+    arxiv: https://arxiv.org/abs/2607.15453
+    pdf: https://arxiv.org/pdf/2607.15453
+  - title: >-
+      Uncovering Hierarchical Sub-Population of Binary Black Holes
+    authors:
+      - Muhammad Zeeshan
+      - Richard O'Shaughnessy
+    date: 2026-07-16
+    venue: arXiv:2607.15431
+    arxiv: https://arxiv.org/abs/2607.15431
+    pdf: https://arxiv.org/pdf/2607.15431
+  - title: >-
+      Population properties of binary black holes with eccentricity
+    authors:
+      - Muhammad Zeeshan
+      - Richard O'Shaughnessy
+      - Natalie Malagon
+    date: 2026-06-10
+    venue: Physical Review D 113, 123025
+    arxiv: https://arxiv.org/abs/2602.11030
+    doi: https://doi.org/10.1103/87fs-tqrz
+    pdf: https://arxiv.org/pdf/2602.11030
+  - title: >-
       Implementation to identify the properties of multiple populations of
       gravitational wave sources
     authors:
