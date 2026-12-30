@@ -1,0 +1,20 @@
+[package]
+name = "kokab-site"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Website of the Kokab Scientific Collaboration"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+leptos = { version = "0.8", features = ["ssr"] }
+serde = { version = "1", features = ["derive"] }
+serde_path_to_error = "0.1"
+serde_yaml_ng = "0.10"
+tokio = { version = "1", default-features = false, features = ["macros", "net", "rt-multi-thread"] }
+tower-http = { version = "0.6", default-features = false, features = ["fs"] }
+url = "2"

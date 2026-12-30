@@ -1,0 +1,245 @@
+# Kokab Scientific Collaboration: website content
+#
+# This file is the only source of content for the website. Edit it while `cargo run` is
+# running and refresh the browser. README.md lists every field.
+#
+# Conventions
+#   - Fields marked (required) must have a value. Everything else may be left
+#     out or left blank, and is then not shown.
+#   - Unknown or misspelled fields are errors, reported with the line number.
+#   - Web addresses must start with https:// or http://.
+#   - A `url` in any list of links may also be a page of the website: /, /research,
+#     /people, /software or /publications.
+#   - A page with no entries disappears, together with the links to it.
+#   - Quote text that contains ": " or " #", or that starts with a symbol.
+
+metadata:
+  title: Kokab Scientific Collaboration # (required) browser tab and search results
+  description: >- # (required) search results and link previews
+    An open-source initiative advancing high-performance and accelerated
+    computational studies of Compact Binary Coalescence systems.
+  url: https://kokabsc.github.io # (required) public address of the site
+  language: en # (required)
+
+collaboration:
+  name: Kokab Scientific Collaboration # (required) shown beside the logo at the top
+  footer: © 2026 Kokab Scientific Collaboration
+
+navigation: # each entry: label (required), url (required)
+  - label: Research
+    url: /research
+  - label: Team
+    url: /people
+  - label: Softwares
+    url: /software
+  - label: Publications
+    url: /publications
+
+hero:
+  introduction: >- # (required)
+    Kokab Scientific Collaboration is an open-source initiative advancing
+    high-performance and accelerated computation for gravitational-wave
+    astrophysics and the study of Compact Binary Coalescence systems.
+  links: # each entry: label (required), url (required)
+    - label: Research
+      url: /research
+    - label: GitHub
+      url: https://github.com/kokabsc
+
+research:
+  title: Research # (required)
+  introduction:
+  # Each entry: title (required), description, image (required). The image is the name of
+  # a file in static/research/; it should be dark, as the text is on its lower part.
+  areas:
+    - title: Gravitational-wave population inference
+      image: population.webp
+      description: >-
+        Inferring how the masses, spins, redshifts and eccentricities of merging
+        binaries are distributed, from catalogues of individual detections.
+    - title: Compact binary coalescence
+      image: binary.webp
+      description: >-
+        The inspiral and merger of binary black holes, binary neutron stars, and
+        neutron star–black hole systems.
+    - title: High-performance Bayesian computation
+      image: posterior.webp
+      description: >-
+        Hierarchical Bayesian analysis designed for modern parallel hardware.
+    - title: Accelerated probabilistic inference
+      image: samples.webp
+      description: >-
+        Sampling and density estimation with automatic differentiation, just-in-time
+        compilation, and GPUs.
+    - title: Computational methods for gravitational-wave astronomy
+      image: spectrogram.webp
+      description: >-
+        Numerical methods and data tools that support the analysis of
+        gravitational-wave observations.
+
+# People, in the order they should appear. The page shows the photo, the
+# name and the links. Each entry:
+#   name (required)
+#   website, github, orcid, google_scholar    web addresses
+#   links          any number of other links, each with label and url (both required):
+#                    links:
+#                      - label: LinkedIn
+#                        url: https://www.linkedin.com/in/example
+#   image          file name of a photo placed in assets/people/ (.jpg, .png, .webp);
+#                  without one, the page shows the initials
+#   role, affiliation, biography              kept here, but not shown on the page
+people:
+  title: Team # (required)
+  introduction:
+  founders:
+    title: Founders # (required)
+    people:
+      - name: Dr. Richard O'Shaughnessy
+        role:
+        affiliation: Rochester Institute of Technology
+        biography:
+        image:
+        website: https://ccrgpages.rit.edu/~oshaughn/
+        github: https://github.com/oshaughn
+        orcid: https://orcid.org/0000-0001-5832-8517
+        google_scholar:
+      - name: Dr. Muhammad Zeeshan
+        role:
+        affiliation:
+        biography:
+        image:
+        website: https://iammuhammadzeeshan.github.io/
+        github: https://github.com/IamMuhammadZeeshan
+        orcid: https://orcid.org/0000-0002-6494-7303
+        google_scholar: https://scholar.google.com/citations?user=2ZLoXEkAAAAJ
+      - name: Meesum Qazalbash
+        role:
+        affiliation: Rochester Institute of Technology
+        biography:
+        image:
+        website: https://qazalbash.github.io/
+        github: https://github.com/Qazalbash
+        orcid: https://orcid.org/0009-0002-9640-1185
+        google_scholar:
+  members:
+    title: Current members # (required)
+    people:
+      - name: Raza Abbas
+        role:
+        affiliation:
+        biography:
+        image:
+        website:
+        github: https://github.com/raza-tinkers
+      - name: Muskan Aman Khan
+        role:
+        affiliation:
+        biography:
+        image:
+        website:
+        github: https://github.com/muscanaman
+  # When someone leaves, move their entry from `members` to here. A group without people is
+  # not shown.
+  past_members:
+    title: Past members # (required)
+    people:
+
+software:
+  title: Softwares # (required)
+  introduction: >-
+    Our software is developed as open source, so that an analysis can be inspected,
+    reproduced and extended by anyone.
+  # Each entry: name (required), description (required), logo and logo_dark (file names in
+  # static/logos/; the second one is for dark mode, if it needs its own), repository,
+  # documentation, website (web addresses).
+  projects:
+    - name: GWKokab
+      description: >-
+        A JAX-based gravitational-wave population inference toolkit for parametric
+        models.
+      logo: gwkokab.png
+      repository: https://github.com/kokabsc/gwkokab
+      documentation: https://gwkokab.readthedocs.io
+      website:
+    - name: GWIO
+      description: >-
+        Extensible loaders for gravitational-wave injection campaigns and GWTC posterior
+        samples.
+      logo: gwio.svg
+      logo_dark: gwio-dark.svg
+      repository: https://github.com/kokabsc/gwio
+      documentation: https://gwio.readthedocs.io
+      website:
+
+publications:
+  title: Publications # (required)
+  introduction:
+  # Listed newest first, whatever the order here. Each entry: title (required),
+  # authors (required list), date (required, year-month-day: publication in the
+  # journal, or first submission to arXiv for a preprint), venue, arxiv, doi, pdf
+  # (web addresses).
+  papers:
+    - title: >-
+        Likelihood reconstruction with RIFT
+      authors:
+        - R. O'Shaughnessy
+        - Y. Hemrattaphan
+        - J. Lange
+        - A. Jan
+        - M. Qazalbash
+        - M. Zeeshan
+      date: 2026-12-23
+      venue: arXiv:2612.38294
+      arxiv: https://arxiv.org/abs/2612.38294
+      pdf: https://arxiv.org/pdf/2612.38294
+    - title: >-
+        Physics-based phenomenological modeling of binary black hole
+        hierarchical formation 2: Autodifferentiable functional
+        inference of hierarchical compact-binary populations
+      authors:
+        - R. O'Shaughnessy
+        - M. Zeeshan
+        - M. Qazalbash
+      date: 2026-09-06
+      venue: arXiv:2609.06728
+      arxiv: https://arxiv.org/abs/2609.06728
+      pdf: https://arxiv.org/pdf/2609.06728
+    - title: >-
+        Physics-based phenomenological modeling of binary black hole
+        hierarchical formation 1: Synthetic universes from globular
+        cluster simulations for GWTC
+      authors:
+        - R. O'Shaughnessy
+        - R. Mechum
+        - M. Qazalbash
+        - Z. Rosenberg
+        - M. Zeeshan
+      date: 2026-09-05
+      venue: arXiv:2609.05996
+      arxiv: https://arxiv.org/abs/2609.05996
+      pdf: https://arxiv.org/pdf/2609.05996
+    - title: >-
+        Narrow Population Inference Enhanced by Analytical Likelihood
+        Models
+      authors:
+        - Meesum Qazalbash
+        - Sophiya Mehra
+        - Muhammad Zeeshan
+        - Vera Delfavero
+        - Richard O'Shaughnessy
+      date: 2026-07-29
+      venue: arXiv:2608.24475
+      arxiv: https://arxiv.org/abs/2608.24475
+      pdf: https://arxiv.org/pdf/2608.24475
+    - title: >-
+        Implementation to identify the properties of multiple populations of
+        gravitational wave sources
+      authors:
+        - Meesum Qazalbash
+        - Muhammad Zeeshan
+        - Richard O'Shaughnessy
+      date: 2026-05-04
+      venue: Physical Review D 113, 103003
+      arxiv: https://arxiv.org/abs/2509.13638
+      doi: https://doi.org/10.1103/krnm-3vrf
+      pdf: https://arxiv.org/pdf/2509.13638
