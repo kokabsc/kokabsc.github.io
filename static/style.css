@@ -576,8 +576,6 @@ img {
   height: 12rem;
   max-width: 100%;
   object-fit: contain;
-  /* GWIO's has pure black or white, stronger than anything else on the page. */
-  opacity: 0.88;
 }
 
 .projects h2 {

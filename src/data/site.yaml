@@ -94,12 +94,3 @@ software:
       repository: https://github.com/kokabsc/gwkokab
       documentation: https://gwkokab.readthedocs.io
       website:
-    - name: GWIO
-      description: >-
-        Extensible loaders for gravitational-wave injection campaigns and GWTC posterior
-        samples.
-      logo: gwio.svg
-      logo_dark: gwio-dark.svg
-      repository: https://github.com/kokabsc/gwio
-      documentation: https://gwio.readthedocs.io
-      website:
