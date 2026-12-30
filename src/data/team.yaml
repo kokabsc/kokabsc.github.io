@@ -1,0 +1,68 @@
+# The Team page. The conventions are at the top of site.yaml.
+#
+# People, in the order they should appear. The page shows the photo, the
+# name and the links. Each entry:
+#   name (required)
+#   website, github, orcid, google_scholar    web addresses
+#   links          any number of other links, each with label and url (both required):
+#                    links:
+#                      - label: LinkedIn
+#                        url: https://www.linkedin.com/in/example
+#   image          file name of a photo placed in assets/people/ (.jpg, .png, .webp);
+#                  without one, the page shows the initials
+#   role, affiliation, biography              kept here, but not shown on the page
+
+title: Team # (required)
+introduction:
+founders:
+  title: Founders # (required)
+  people:
+    - name: Dr. Richard O'Shaughnessy
+      role:
+      affiliation: Rochester Institute of Technology
+      biography:
+      image:
+      website: https://ccrgpages.rit.edu/~oshaughn/
+      github: https://github.com/oshaughn
+      orcid: https://orcid.org/0000-0001-5832-8517
+      google_scholar:
+    - name: Dr. Muhammad Zeeshan
+      role:
+      affiliation:
+      biography:
+      image:
+      website: https://iammuhammadzeeshan.github.io/
+      github: https://github.com/IamMuhammadZeeshan
+      orcid: https://orcid.org/0000-0002-6494-7303
+      google_scholar: https://scholar.google.com/citations?user=2ZLoXEkAAAAJ
+    - name: Meesum Qazalbash
+      role:
+      affiliation: Rochester Institute of Technology
+      biography:
+      image:
+      website: https://qazalbash.github.io/
+      github: https://github.com/Qazalbash
+      orcid: https://orcid.org/0009-0002-9640-1185
+      google_scholar:
+members:
+  title: Current members # (required)
+  people:
+    - name: Raza Abbas
+      role:
+      affiliation:
+      biography:
+      image:
+      website:
+      github: https://github.com/raza-tinkers
+    - name: Muskan Aman Khan
+      role:
+      affiliation:
+      biography:
+      image:
+      website:
+      github: https://github.com/muscanaman
+# When someone leaves, move their entry from `members` to here. A group without people is
+# not shown.
+past_members:
+  title: Past members # (required)
+  people:

@@ -22,7 +22,7 @@ use anyhow::{Context, Result, bail};
 
 use content::Site;
 
-const CONTENT: &str = "src/data/site.yaml";
+const CONTENT: &str = "src/data";
 const STATIC: &str = "static";
 
 /// Everything the pages are rendered from.

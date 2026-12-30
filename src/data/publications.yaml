@@ -1,0 +1,73 @@
+# The Publications page. The conventions are at the top of site.yaml.
+
+title: Publications # (required)
+introduction:
+# Listed newest first, whatever the order here. Each entry: title (required),
+# authors (required list), date (required, year-month-day: publication in the
+# journal, or first submission to arXiv for a preprint), venue, arxiv, doi, pdf
+# (web addresses).
+papers:
+  - title: >-
+      Likelihood reconstruction with RIFT
+    authors:
+      - R. O'Shaughnessy
+      - Y. Hemrattaphan
+      - J. Lange
+      - A. Jan
+      - M. Qazalbash
+      - M. Zeeshan
+    date: 2026-12-23
+    venue: arXiv:2612.38294
+    arxiv: https://arxiv.org/abs/2612.38294
+    pdf: https://arxiv.org/pdf/2612.38294
+  - title: >-
+      Physics-based phenomenological modeling of binary black hole
+      hierarchical formation 2: Autodifferentiable functional
+      inference of hierarchical compact-binary populations
+    authors:
+      - R. O'Shaughnessy
+      - M. Zeeshan
+      - M. Qazalbash
+    date: 2026-09-06
+    venue: arXiv:2609.06728
+    arxiv: https://arxiv.org/abs/2609.06728
+    pdf: https://arxiv.org/pdf/2609.06728
+  - title: >-
+      Physics-based phenomenological modeling of binary black hole
+      hierarchical formation 1: Synthetic universes from globular
+      cluster simulations for GWTC
+    authors:
+      - R. O'Shaughnessy
+      - R. Mechum
+      - M. Qazalbash
+      - Z. Rosenberg
+      - M. Zeeshan
+    date: 2026-09-05
+    venue: arXiv:2609.05996
+    arxiv: https://arxiv.org/abs/2609.05996
+    pdf: https://arxiv.org/pdf/2609.05996
+  - title: >-
+      Narrow Population Inference Enhanced by Analytical Likelihood
+      Models
+    authors:
+      - Meesum Qazalbash
+      - Sophiya Mehra
+      - Muhammad Zeeshan
+      - Vera Delfavero
+      - Richard O'Shaughnessy
+    date: 2026-07-29
+    venue: arXiv:2608.24475
+    arxiv: https://arxiv.org/abs/2608.24475
+    pdf: https://arxiv.org/pdf/2608.24475
+  - title: >-
+      Implementation to identify the properties of multiple populations of
+      gravitational wave sources
+    authors:
+      - Meesum Qazalbash
+      - Muhammad Zeeshan
+      - Richard O'Shaughnessy
+    date: 2026-05-04
+    venue: Physical Review D 113, 103003
+    arxiv: https://arxiv.org/abs/2509.13638
+    doi: https://doi.org/10.1103/krnm-3vrf
+    pdf: https://arxiv.org/pdf/2509.13638

@@ -1,8 +1,8 @@
 # Kokab Scientific Collaboration website
 
 The website at <https://kokabsc.github.io>. An [Axum](https://github.com/tokio-rs/axum)
-server renders [Leptos](https://leptos.dev) components to HTML from one content file,
-[`src/data/site.yaml`](src/data/site.yaml). The only script on the page switches between
+server renders [Leptos](https://leptos.dev) components to HTML from the content files
+in [`src/data/`](src/data). The only script on the page switches between
 light and dark mode.
 
 GitHub Pages serves files and cannot run a server, so the same pages are also exported as
@@ -10,9 +10,15 @@ static files and published there.
 
 ## Update the website
 
-All content is in `src/data/site.yaml`; no Rust code needs to change.
+All content is in `src/data/`; no Rust code needs to change.
 
-1. Edit `src/data/site.yaml`.
+| File | Content |
+| --- | --- |
+| `team.yaml` | the Team page |
+| `publications.yaml` | the Publications page |
+| `site.yaml` | everything else |
+
+1. Edit the file.
 2. Run `cargo run` and open <http://127.0.0.1:8080>. Refresh the page after each edit to
    the YAML or the stylesheet.
 3. Commit and push to `main`. GitHub Actions builds and publishes the site.
@@ -21,18 +27,18 @@ A mistake stops the build and leaves the published site as it was. The message g
 field, and the line where its entry starts:
 
 ```text
-Error: invalid content in src/data/site.yaml, at `people.founders.people[0].github`
+Error: invalid content in src/data/team.yaml, at `founders.people[0].github`
 
 Caused by:
-    people.founders.people[0]: `github.com/oshaughn` is not a web address starting with https:// or http:// at line 110 column 9
+    founders.people[0]: `github.com/oshaughn` is not a web address starting with https:// or http:// at line 20 column 7
 ```
 
 ### Common changes
 
-**Add a person**: add an entry under `people.founders.people` or `people.members.people`.
+**Add a person**: in `team.yaml`, add an entry under `founders.people` or `members.people`.
 Only `name` is required. For a photo, put the file in `assets/people/` and give its name as
 `image`; without one, the page shows initials. There can be any number of `links`. When a
-member leaves, move the entry to `people.past_members.people`. `role`,
+member leaves, move the entry to `past_members.people`. `role`,
 `affiliation` and `biography` are accepted, but not shown.
 
 ```yaml
@@ -44,7 +50,7 @@ member leaves, move the entry to `people.past_members.people`. `role`,
       url: https://inspirehep.net/authors/1
 ```
 
-**Add a project**: add an entry under `software.projects`.
+**Add a project**: in `site.yaml`, add an entry under `software.projects`.
 
 ```yaml
 - name: Project
@@ -57,7 +63,7 @@ member leaves, move the entry to `people.past_members.people`. `role`,
 The logo is a file in `static/logos/`. If it needs another version for dark mode, name
 that one in `logo_dark`.
 
-**Add a publication**: add an entry under `publications.papers`. The newest is shown
+**Add a publication**: in `publications.yaml`, add an entry under `papers`. The newest is shown
 first. `date` is the day the journal published it or, for a preprint, the day it was first
 submitted to arXiv.
 
@@ -78,6 +84,8 @@ links to it.
 Fields in **bold** are required. Others may be left out or blank. Unknown fields are
 errors.
 
+In `site.yaml`:
+
 | Block | Fields |
 | --- | --- |
 | `metadata` | **`title`**, **`description`**, **`url`**, **`language`** |
@@ -86,12 +94,17 @@ errors.
 | `hero` | **`introduction`**, `links[]`, `waveform` |
 | `hero.waveform` | **`mass_1`**, **`mass_2`** (solar masses), **`start_frequency`** (Hz), **`caption`**, **`axis_label`** |
 | `research` | **`title`**, `introduction`, `areas[]`: **`title`**, **`image`** (a file in `static/research/`), `description` |
-| `people` | **`title`**, `introduction`, **`founders`**, **`members`** and **`past_members`**: **`title`**, `people[]` |
-| `people.*.people[]` | **`name`**, `role`, `affiliation`, `biography`, `image`, `website`, `github`, `orcid`, `google_scholar`, `links[]` |
 | `software` | **`title`**, `introduction`, `projects[]` |
 | `software.projects[]` | **`name`**, **`description`**, `logo`, `logo_dark`, `repository`, `documentation`, `website` |
-| `publications` | **`title`**, `introduction`, `papers[]` |
-| `publications.papers[]` | **`title`**, **`authors[]`**, **`date`**, `venue`, `arxiv`, `doi`, `pdf` |
+
+In `team.yaml` and `publications.yaml`, where the first row of each is the top of the file:
+
+| File | Block | Fields |
+| --- | --- | --- |
+| `team.yaml` | | **`title`**, `introduction`, **`founders`**, **`members`** and **`past_members`**: **`title`**, `people[]` |
+| `team.yaml` | `*.people[]` | **`name`**, `role`, `affiliation`, `biography`, `image`, `website`, `github`, `orcid`, `google_scholar`, `links[]` |
+| `publications.yaml` | | **`title`**, `introduction`, `papers[]` |
+| `publications.yaml` | `papers[]` | **`title`**, **`authors[]`**, **`date`**, `venue`, `arxiv`, `doi`, `pdf` |
 
 Every `links[]` entry has a **`label`** and a **`url`**. A `url` there or in `navigation`
 is a web address starting with `https://` or `http://`, or a page of the website: `/`,
@@ -131,7 +144,7 @@ deployed server needs `src/data/`, `static/` and `assets/` in its working direct
 
 | Path | Purpose |
 | --- | --- |
-| `src/data/site.yaml` | content |
+| `src/data/` | content |
 | `src/content.rs` | loading and validation of the content |
 | `src/page.rs` | the pages and their addresses |
 | `src/server.rs` | Axum routes |

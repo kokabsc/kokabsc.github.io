@@ -1,4 +1,4 @@
-//! The shape of `src/data/site.yaml`, and its validation.
+//! The shape of the content files in `src/data/`, and its validation.
 //!
 //! Fields are checked while they are deserialized, so that every error carries the path
 //! and line of the offending value.
@@ -6,23 +6,37 @@
 use std::{fmt, fs, ops::Deref, path::Path};
 
 use anyhow::{Context, Result};
-use serde::{Deserialize, Deserializer, de::Error};
+use serde::{
+    Deserialize, Deserializer,
+    de::{DeserializeOwned, Error},
+};
 use url::Url;
 
 use crate::page::Page;
 
-#[derive(Clone, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Clone)]
 pub struct Site {
     pub metadata: Metadata,
     pub collaboration: Collaboration,
-    #[serde(default, deserialize_with = "blank_list")]
     pub navigation: Vec<Link>,
     pub hero: Hero,
     pub research: Research,
     pub people: People,
     pub software: Software,
     pub publications: Publications,
+}
+
+/// `site.yaml`: everything but the team and the publications, which have their own files.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct General {
+    metadata: Metadata,
+    collaboration: Collaboration,
+    #[serde(default, deserialize_with = "blank_list")]
+    navigation: Vec<Link>,
+    hero: Hero,
+    research: Research,
+    software: Software,
 }
 
 #[derive(Clone, Deserialize)]
@@ -190,19 +204,40 @@ pub struct Paper {
     pub pdf: Option<WebUrl>,
 }
 
+fn read<T: DeserializeOwned>(path: &Path) -> Result<T> {
+    let yaml =
+        fs::read_to_string(path).with_context(|| format!("cannot read {}", path.display()))?;
+    let document = serde_yaml_ng::Deserializer::from_str(&yaml);
+    serde_path_to_error::deserialize(document).map_err(|error| {
+        let place = format!(
+            "invalid content in {}, at `{}`",
+            path.display(),
+            error.path()
+        );
+        anyhow::Error::new(error.into_inner()).context(place)
+    })
+}
+
 impl Site {
-    pub fn load(path: &Path) -> Result<Self> {
-        let yaml =
-            fs::read_to_string(path).with_context(|| format!("cannot read {}", path.display()))?;
-        let document = serde_yaml_ng::Deserializer::from_str(&yaml);
-        let mut site: Self = serde_path_to_error::deserialize(document).map_err(|error| {
-            let place = format!(
-                "invalid content in {}, at `{}`",
-                path.display(),
-                error.path()
-            );
-            anyhow::Error::new(error.into_inner()).context(place)
-        })?;
+    pub fn load(folder: &Path) -> Result<Self> {
+        let General {
+            metadata,
+            collaboration,
+            navigation,
+            hero,
+            research,
+            software,
+        } = read(&folder.join("site.yaml"))?;
+        let mut site = Self {
+            metadata,
+            collaboration,
+            navigation,
+            hero,
+            research,
+            people: read(&folder.join("team.yaml"))?,
+            software,
+            publications: read(&folder.join("publications.yaml"))?,
+        };
         site.publications
             .papers
             .sort_by(|a, b| str::cmp(&b.date, &a.date));
