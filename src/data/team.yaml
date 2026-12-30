@@ -17,7 +17,7 @@ founders:
   title: Founders # (required)
   people:
     - name: Dr. Richard O'Shaughnessy
-      image:
+      image: richard-oshaughnessy.jpg
       links:
         - tag: Website
           url: https://ccrgpages.rit.edu/~oshaughn/
@@ -26,7 +26,7 @@ founders:
         - tag: ORCID
           url: https://orcid.org/0000-0001-5832-8517
     - name: Dr. Muhammad Zeeshan
-      image:
+      image: muhammad-zeeshan.jpg
       links:
         - tag: Website
           url: https://iammuhammadzeeshan.github.io/

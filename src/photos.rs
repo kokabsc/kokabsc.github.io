@@ -8,7 +8,7 @@ use image::{ImageReader, codecs::jpeg::JpegEncoder, imageops::FilterType};
 use crate::content::ImageFile;
 
 /// Side of a photo on the page, in CSS pixels. Files are twice this for dense screens.
-pub const DISPLAY_SIZE: u32 = 112;
+pub const DISPLAY_SIZE: u32 = 128;
 
 pub fn url(image: &ImageFile) -> String {
     format!("/photos/{image}.jpg")
