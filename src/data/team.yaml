@@ -46,7 +46,7 @@ founders:
         - tag: ORCID
           url: https://orcid.org/0009-0002-9640-1185
 members:
-  title: Current members # (required)
+  title: Members # (required)
   people:
     - name: Raza Abbas
       image:
@@ -61,5 +61,5 @@ members:
 # When someone leaves, move their entry from `members` to here. A group without people is
 # not shown.
 past_members:
-  title: Past members # (required)
+  title: Past Members # (required)
   people:
