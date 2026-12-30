@@ -131,23 +131,16 @@ pub struct Group {
 pub struct Person {
     pub name: Text,
     #[serde(default, deserialize_with = "blank")]
-    pub role: Option<Text>,
-    #[serde(default, deserialize_with = "blank")]
-    pub affiliation: Option<Text>,
-    #[serde(default, deserialize_with = "blank")]
-    pub biography: Option<Text>,
-    #[serde(default, deserialize_with = "blank")]
     pub image: Option<ImageFile>,
-    #[serde(default, deserialize_with = "blank")]
-    pub website: Option<WebUrl>,
-    #[serde(default, deserialize_with = "blank")]
-    pub github: Option<WebUrl>,
-    #[serde(default, deserialize_with = "blank")]
-    pub orcid: Option<WebUrl>,
-    #[serde(default, deserialize_with = "blank")]
-    pub google_scholar: Option<WebUrl>,
     #[serde(default, deserialize_with = "blank_list")]
-    pub links: Vec<Link>,
+    pub links: Vec<PersonLink>,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PersonLink {
+    pub tag: Text,
+    pub url: WebUrl,
 }
 
 #[derive(Clone, Deserialize)]

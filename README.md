@@ -27,26 +27,26 @@ A mistake stops the build and leaves the published site as it was. The message g
 field, and the line where its entry starts:
 
 ```text
-Error: invalid content in src/data/team.yaml, at `founders.people[0].github`
+Error: invalid content in src/data/team.yaml, at `founders.people[0].links[1].url`
 
 Caused by:
-    founders.people[0]: `github.com/oshaughn` is not a web address starting with https:// or http:// at line 20 column 7
+    founders.people[0].links[1]: `github.com/oshaughn` is not a web address starting with https:// or http:// at line 24 column 11
 ```
 
 ### Common changes
 
 **Add a person**: in `team.yaml`, add an entry under `founders.people` or `members.people`.
 Only `name` is required. For a photo, put the file in `assets/people/` and give its name as
-`image`; without one, the page shows initials. There can be any number of `links`. When a
-member leaves, move the entry to `past_members.people`. `role`,
-`affiliation` and `biography` are accepted, but not shown.
+`image`; without one, the page shows initials. There can be any number of `links`, each with
+a `tag`, the text shown on the page, and a `url`. When a
+member leaves, move the entry to `past_members.people`.
 
 ```yaml
 - name: Full Name
-  website: https://example.org
-  github: https://github.com/example
   links:
-    - label: INSPIRE
+    - tag: Website
+      url: https://example.org
+    - tag: INSPIRE
       url: https://inspirehep.net/authors/1
 ```
 
@@ -102,11 +102,11 @@ In `team.yaml` and `publications.yaml`, where the first row of each is the top o
 | File | Block | Fields |
 | --- | --- | --- |
 | `team.yaml` | | **`title`**, `introduction`, **`founders`**, **`members`** and **`past_members`**: **`title`**, `people[]` |
-| `team.yaml` | `*.people[]` | **`name`**, `role`, `affiliation`, `biography`, `image`, `website`, `github`, `orcid`, `google_scholar`, `links[]` |
+| `team.yaml` | `*.people[]` | **`name`**, `image`, `links[]`: **`tag`**, **`url`** |
 | `publications.yaml` | | **`title`**, `introduction`, `papers[]` |
 | `publications.yaml` | `papers[]` | **`title`**, **`authors[]`**, **`date`**, `venue`, `arxiv`, `doi`, `pdf` |
 
-Every `links[]` entry has a **`label`** and a **`url`**. A `url` there or in `navigation`
+In `site.yaml`, every `links[]` entry has a **`label`** and a **`url`**. A `url` there or in `navigation`
 is a web address starting with `https://` or `http://`, or a page of the website: `/`,
 `/research`, `/people`, `/software` or `/publications`.
 

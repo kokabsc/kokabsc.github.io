@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use super::link::{LinkList, labelled, present};
+use super::link::LinkList;
 use crate::{
     content::{Group, Person},
     photos,
@@ -28,13 +28,11 @@ pub fn PeopleGroup(group: Group) -> impl IntoView {
 #[component]
 fn PersonProfile(person: Person) -> impl IntoView {
     let name = person.name.to_string();
-    let mut links = present([
-        ("Website", person.website),
-        ("GitHub", person.github),
-        ("ORCID", person.orcid),
-        ("Google Scholar", person.google_scholar),
-    ]);
-    links.extend(labelled(person.links));
+    let links = person
+        .links
+        .into_iter()
+        .map(|link| (link.tag.to_string(), link.url.to_string()))
+        .collect();
 
     view! {
         <li>
