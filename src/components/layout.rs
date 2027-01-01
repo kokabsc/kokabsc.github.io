@@ -1,9 +1,6 @@
 use leptos::prelude::*;
 
-use super::{
-    header::Header,
-    link::{LinkList, labelled},
-};
+use super::header::Header;
 use crate::{
     content::{Collaboration, Link, Metadata},
     page::Page,
@@ -27,7 +24,6 @@ pub fn Document(
     };
     let description = metadata.description.to_string();
     let site_url = metadata.url.trim_end_matches('/').to_owned();
-    let footer_links = labelled(navigation.clone()).collect();
     let address = page.map(|page| format!("{site_url}{}", page.path()));
 
     view! {
@@ -79,7 +75,6 @@ pub fn Document(
                 </main>
                 <footer class="site-footer">
                     <div class="wrap">
-                        <LinkList links=footer_links />
                         {collaboration.footer.map(|text| view! { <p>{text.to_string()}</p> })}
                     </div>
                 </footer>
