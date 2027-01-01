@@ -25,6 +25,8 @@ founders:
           url: https://github.com/oshaughn
         - tag: ORCID
           url: https://orcid.org/0000-0001-5832-8517
+        - tag: Google Scholar
+          url: https://scholar.google.com/citations?user=Ex8UhncAAAAJ
     - name: Dr. Muhammad Zeeshan
       image: muhammad-zeeshan.jpg
       links:
@@ -45,6 +47,8 @@ founders:
           url: https://github.com/Qazalbash
         - tag: ORCID
           url: https://orcid.org/0009-0002-9640-1185
+        - tag: Google Scholar
+          url: https://scholar.google.com/citations?user=YUrdTEgAAAAJ
 members:
   title: Members # (required)
   people:
