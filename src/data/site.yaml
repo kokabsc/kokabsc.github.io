@@ -95,3 +95,12 @@ software:
       repository: https://github.com/kokabsc/gwkokab
       documentation: https://gwkokab.readthedocs.io
       website:
+    - name: Kokab-Core
+      description: >-
+        Generic functionality shared across the packages of the Kokab Scientific
+        Collaboration.
+      logo: kokab-core.svg
+      logo_dark: kokab-core-dark.svg
+      repository: https://github.com/kokabsc/kokab-core
+      documentation: https://kokab-core.readthedocs.io
+      website:
