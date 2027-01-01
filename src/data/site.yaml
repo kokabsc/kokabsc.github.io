@@ -91,6 +91,7 @@ software:
         A JAX-based gravitational-wave population inference toolkit for parametric
         models.
       logo: gwkokab.png
+      logo_dark: gwkokab-dark.png
       repository: https://github.com/kokabsc/gwkokab
       documentation: https://gwkokab.readthedocs.io
       website:
