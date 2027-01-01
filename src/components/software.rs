@@ -26,9 +26,11 @@ fn ProjectEntry(project: Project) -> impl IntoView {
     view! {
         <li>
             {project.logo.map(|logo| view! { <Logo light=logo dark=project.logo_dark /> })}
-            <h2>{name.clone()}</h2>
-            <p>{project.description.to_string()}</p>
-            <LinkList links=links about=name />
+            <div>
+                <h2>{name.clone()}</h2>
+                <p>{project.description.to_string()}</p>
+                <LinkList links=links about=name />
+            </div>
         </li>
     }
 }

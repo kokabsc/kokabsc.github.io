@@ -553,33 +553,37 @@ img {
 
 /* Software */
 
-/* Side by side, each under its logo. */
+/* One below the other, each beside its logo, or under it where there is no room. */
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: var(--space-5) clamp(var(--space-4), 9vw, 8rem);
+  gap: var(--space-5);
 }
 
 .projects > li {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
 }
 
-/* On one line, however long the descriptions are. */
+.projects > li > div {
+  flex: 1 1 20rem;
+}
+
 .projects .links {
-  margin-top: auto;
-  padding-top: var(--space-3);
+  margin-top: var(--space-3);
 }
 
+/* One width, so that the texts beside the logos line up. */
 .logo {
-  height: 12rem;
+  width: 20rem;
   max-width: 100%;
+  max-height: 12rem;
   object-fit: contain;
 }
 
 .projects h2 {
-  margin-block: var(--space-3) var(--space-2);
+  margin-bottom: var(--space-2);
   font-size: clamp(2.5rem, 1.9rem + 2vw, 3.5rem);
   letter-spacing: -0.025em;
   line-height: 1;
@@ -593,6 +597,10 @@ img {
 .projects p {
   font-size: 1.25rem;
   line-height: 1.5;
+}
+
+[data-page="software"] .title p {
+  max-width: none;
 }
 
 /* Publications */
@@ -675,10 +683,6 @@ img {
 
   .hero {
     padding-top: 13.5rem;
-  }
-
-  .logo {
-    height: 8rem;
   }
 
   /* One below the other, each beside the picture. */
