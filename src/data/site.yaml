@@ -26,6 +26,8 @@ collaboration:
   footer: © 2026 Kokab Scientific Collaboration
 
 navigation: # each entry: label (required), url (required)
+  - label: Home
+    url: /
   - label: Research
     url: /research
   - label: Team
